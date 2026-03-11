@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores das Escrituras - Receitas Bíblicas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --amber: #FF8C00;
+            --dark-bg: #1a1208;
+            --warm-brown: #3d2817;
+            --stone: #8B7355;
+            --cream: #F5E6D3;
+            --autor-bg: #2a1f15;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--dark-bg);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* Animação de partículas de luz (efeito vela) */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(255,140,0,0.8) 0%, rgba(255,140,0,0) 70%);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(26,18,8,0.95) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "✦";
+            color: var(--amber);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at center, rgba(61,40,23,0.4) 0%, rgba(26,18,8,0.9) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%231a1208" width="100" height="100"/><path fill="%233d2817" opacity="0.3" d="M0 50 Q25 30 50 50 T100 50 L100 100 L0 100 Z"/></svg>');
+            background-size: cover;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255,140,0,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(212,175,55,0.1) 0%, transparent 40%);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            text-shadow: 0 0 60px rgba(212,175,55,0.3);
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: var(--cream);
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 100%);
+            color: var(--dark-bg);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        /* Seção do Autor - NOVA SEÇÃO DESTACADA */
+        .author-section {
+            padding: 8rem 4rem;
+            background: linear-gradient(135deg, var(--autor-bg) 0%, var(--dark-bg) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .author-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .author-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .author-visual {
+            position: relative;
+        }
+
+        .author-portrait {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--warm-brown) 0%, var(--dark-bg) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(212,175,55,0.3);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+        }
+
+        .author-initials {
+            font-family: 'Cinzel', serif;
+            font-size: 8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.8;
+        }
+
+        .author-badge {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+
+        .author-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--amber);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .author-name {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .author-tagline {
+            font-size: 1.4rem;
+            color: var(--cream);
+            font-style: italic;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 3px solid var(--amber);
+            opacity: 0.9;
+        }
+
+        .author-bio {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--cream);
+            opacity: 0.85;
+            margin-bottom: 2rem;
+        }
+
+        .author-philosophy {
+            background: rgba(61,40,23,0.4);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--gold);
+            margin-top: 2rem;
+        }
+
+        .author-philosophy h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .author-philosophy p {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        .author-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 600;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--stone);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Seção de Alimentos Bíblicos */
+        .foods-section {
+            padding: 6rem 4rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--amber), transparent);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--stone);
+            font-style: italic;
+        }
+
+        .foods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .food-card {
+            background: linear-gradient(145deg, rgba(61,40,23,0.6) 0%, rgba(26,18,8,0.8) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 30px rgba(212,175,55,0.2);
+        }
+
+        .food-image {
+            height: 250px;
+            background: linear-gradient(135deg, #2d1f12 0%, #1a1208 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .food-icon {
+            font-size: 5rem;
+            filter: drop-shadow(0 0 20px rgba(255,140,0,0.5));
+            transition: transform 0.4s;
+        }
+
+        .food-card:hover .food-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .food-content {
+            padding: 2rem;
+        }
+
+        .food-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .food-reference {
+            font-size: 0.9rem;
+            color: var(--amber);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .food-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        /* Seção de Receitas */
+        .recipes-section {
+            padding: 6rem 4rem;
+            background: linear-gradient(to bottom, transparent 0%, rgba(61,40,23,0.3) 50%, transparent 100%);
+        }
+
+        .recipe-showcase {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .recipe-visual {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #3d2817 0%, #1a1208 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+        }
+
+        .recipe-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255,140,0,0.2) 0%, transparent 70%);
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .feast-emoji {
+            font-size: 8rem;
+            filter: drop-shadow(0 0 30px rgba(255,140,0,0.6));
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .recipe-details h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--stone);
+            font-size: 1rem;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .ingredients-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(212,175,55,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .ingredients-list li::before {
+            content: '•';
+            color: var(--amber);
+            font-size: 1.5rem;
+        }
+
+        /* Seção de Experiência */
+        .experience-section {
+            padding: 6rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+        }
+
+        .experience-item {
+            padding: 3rem 2rem;
+            background: rgba(61,40,23,0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(212,175,55,0.1);
+            transition: all 0.4s;
+        }
+
+        .experience-item:hover {
+            background: rgba(61,40,23,0.5);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .experience-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .experience-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(212,175,55,0.1);
+            background: rgba(26,18,8,0.8);
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--stone);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .footer-quote cite {
+            display: block;
+            margin-top: 1rem;
+            color: var(--gold);
+            font-style: normal;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark-bg);
+            transform: rotate(360deg);
+        }
+
+        /* Responsivo */
+        @media (max-width: 968px) {
+            .author-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .author-portrait {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .author-tagline {
+                padding-left: 0;
+                border-left: none;
+                border-top: 3px solid var(--amber);
+                padding-top: 1rem;
+            }
+
+            .author-stats {
+                justify-content: center;
+            }
+
+            .recipe-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .foods-section, .recipes-section, .experience-section, .author-section {
+                padding: 4rem 2rem;
+            }
+
+            .author-name {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de luz -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navegação -->
+    <nav>
+        <a href="#" class="logo">Sabores das Escrituras</a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#autor">O Autor</a></li>
+            <li><a href="#alimentos">Alimentos</a></li>
+            <li><a href="#receitas">Receitas</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <p class="hero-subtitle">Uma Jornada Gastronômica</p>
+            <h1 class="hero-title">Sabores que Alimentaram Almas por Milênios</h1>
+            <p class="hero-description">
+                Uma obra de <strong>Beto Anacleto</strong> — autodidata que leu a Bíblia inteira 
+                e transformou suas descobertas em uma experiência culinária única, 
+                sem dogmas, apenas pura inspiração.
+            </p>
+            <div class="cta-buttons">
+                <a href="#autor" class="btn btn-primary">Conheça o Autor</a>
+                <a href="#receitas" class="btn btn-secondary">Explorar Receitas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção do Autor - NOVA SEÇÃO -->
+    <section class="author-section" id="autor">
+        <div class="author-container reveal">
+            <div class="author-visual">
+                <div class="author-portrait">
+                    <span class="author-initials">BA</span>
+                </div>
+                <div class="author-badge">Autodidata & Curioso</div>
+            </div>
+            
+            <div class="author-content">
+                <h2>O Criador da Obra</h2>
+                <h3 class="author-name">Beto Anacleto</h3>
+                
+                <p class="author-tagline">
+                    "Não sou religioso. Sou um leitor compulsivo que encontrou na Bíblia 
+                    um dos maiores livros de história, cultura e gastronomia já escritos."
+                </p>
+                
+                <div class="author-bio">
+                    <p>
+                        Beto Anacleto é um autodidata brasileiro que, movido pela curiosidade 
+                        insaciável, leu a Bíblia do Gênesis ao Apocalipse não como um texto 
+                        sagrado, mas como uma obra literária e histórica fascinante.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        Durante essa jornada de leitura, descobriu descrições vívidas de 
+                        refeições, ingredientes exóticos e rituais alimentares que atravessaram 
+                        milênios. De Esaú vendendo seu direito de primogenitura por um prato 
+                        de lentilhas à multiplicação dos pães e peixes, cada passagem revelava 
+                        um mundo gastronômico esquecido.
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        <em>Sabores das Escrituras</em> nasceu dessa obsessão: recriar não apenas 
+                        as receitas, mas o contexto cultural que as cercava. Sem pretensão 
+                        teológica ou religiosa, Beto convida você a sentar à mesa da história 
+                        e saborear, com as próprias mãos, o que alimentou civilizações inteiras.
+                    </p>
+                </div>
+
+                <div class="author-philosophy">
+                    <h4>📖 Sobre a Abordagem</h4>
+                    <p>
+                        "Respeito profundamente as tradições religiosas, mas minha lente é a do 
+                        antropólogo e do chef. Quero saber como o azeite era prensado, como o 
+                        pão fermentava no deserto, por que o mel era tão precioso. A Bíblia, 
+                        para mim, é um livro de receitas culturais disfarçado de texto sagrado."
+                    </p>
+                </div>
+
+                <div class="author-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">1.189</span>
+                        <span class="stat-label">Capítulos Lidos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">66</span>
+                        <span class="stat-label">Livros Estudados</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Curiosidade</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Alimentos Bíblicos -->
+    <section class="foods-section" id="alimentos">
+        <div class="section-header reveal">
+            <h2 class="section-title">Ingredientes da Terra Prometida</h2>
+            <p class="section-subtitle">Os alimentos que sustentaram gerações e contam histórias de fé</p>
+        </div>
+
+        <div class="foods-grid">
+            <div class="food-card reveal">
+                <div class="food-image">
+                    <span class="food-icon">🍇</span>
+                </div>
+                <div class="food-content">
+                    <h3 class="food-name">Uvas e Vinho</h3>
+                    <p class="food-reference">"E não beberão vinho..." (Amós 9:14)</p>
+                    <p class="food-description">Símbolo de alegria e bênção, as uvas eram cultivadas nas colinas da Galileia e transformadas em vinho para as celebrações.</p>
+                </div>
+            </div>
+
+            <div class="food-card reveal">
+                <div class="food-image">
+                    <span class="food-icon">🍞</span>
+                </div>
+                <div class="food-content">
+                    <h3 class="food-name">Pão Ázimo</h3>
+                    <p class="food-reference">"Eu sou o pão da vida" (João 6:35)</p>
+                    <p class="food-description">O alimento básico da mesa judaica, preparado sem fermento, representava a simplicidade e a presença divina.</p>
+                </div>
+            </div>
+
+            <div class="food-card reveal">
+                <div class="food-image">
+                    <span class="food-icon">🐟</span>
+                </div>
+                <div class="food-content">
+                    <h3 class="food-name">Peixe do Mar da Galileia</h3>
+                    <p class="food-reference">"Tomou os cinco pães e os dois peixes" (Mateus 14:19)</p>
+                    <p class="food-description">A tilápia de São Pedro era abundante no lago e fonte de sustento para os pescadores da região.</p>
+                </div>
+            </div>
+
+            <div class="food-card reveal">
+                <div class="food-image">
+                    <span class="food-icon">🫒</span>
+                </div>
+                <div class="food-content">
+                    <h3 class="food-name">Azeite de Oliva</h3>
+                    <p class="food-reference">"Azeite para a luminária..." (Êxodo 25:6)</p>
+                    <p class="food-description">O ouro líquido da Bíblia, usado para cozinhar, iluminar e ungir. Símbolo de paz e prosperidade.</p>
+                </div>
+            </div>
+
+            <div class="food-card reveal">
+                <div class="food-image">
+                    <span class="food-icon">🍯</span>
+                </div>
+                <div class="food-content">
+                    <h3 class="food-name">Mel e Figo</h3>
+                    <p class="food-reference">"Terra que mana leite e mel" (Êxodo 3:8)</p>
+                    <p class="food-description">Os figos secos e o mel silvestre eram os doces da antiguidade, representando a abundância da terra.</p>
+                </div>
+            </div>
+
+            <div class="food-card reveal">
+                <div class="food-image">
+                    <span class="food-icon">🫘</span>
+                </div>
+                <div class="food-content">
+                    <h3 class="food-name">Grãos e Lentilhas</h3>
+                    <p class="food-reference">"Deu-lhe pão de cevada..." (Rute 2:14)</p>
+                    <p class="food-description">Cevada, trigo e lentilhas formavam a base da alimentação, preparados em ensopados e pães nutritivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Receitas -->
+    <section class="recipes-section" id="receitas">
+        <div class="section-header reveal">
+            <h2 class="section-title">A Última Ceia Recriada</h2>
+            <p class="section-subtitle">Prepare uma refeição como nas refeições de Jesus</p>
+        </div>
+
+        <div class="recipe-showcase reveal">
+            <div class="recipe-visual">
+                <span class="feast-emoji">🍽️</span>
+            </div>
+            <div class="recipe-details">
+                <h3>Peixe Grelhado com Ervas</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 45 minutos</span>
+                    <span class="meta-item">📖 João 21:9-13</span>
+                    <span class="meta-item">👥 4 porções</span>
+                </div>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; opacity: 0.9;">
+                    "Quando desceram para terra, viram brasas ali, com peixe posto sobre elas, 
+                    e pão." Uma receita simples e sagrada que reconecta com as refeições 
+                    à beira do mar da Galileia.
+                </p>
+                <ul class="ingredients-list">
+                    <li>2 tilápias frescas (ou peixe similar)</li>
+                    <li>Azeite de oliva extra virgem</li>
+                    <li>Tomilho e orégano fresco</li>
+                    <li>Sal do Mar Morto e pimenta</li>
+                    <li>Limão da terra para finalizar</li>
+                    <li>Pão ázimo para acompanhar</li>
+                </ul>
+                <button class="btn btn-primary" onclick="alert('Receita completa disponível em breve!')">
+                    Ver Modo de Preparo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Experiência -->
+    <section class="experience-section" id="experiencia">
+        <div class="section-header reveal">
+            <h2 class="section-title">Redescubra a História Através da Comida</h2>
+            <p class="section-subtitle">Uma viagem deliciosa pela Bíblia, sem dogmas</p>
+        </div>
+
+        <div class="experience-grid">
+            <div class="experience-item reveal">
+                <span class="experience-icon">📚</span>
+                <h3 class="experience-title">Leitura Contextual</h3>
+                <p>Cada receita é acompanhada do trecho bíblico original e análise histórica sobre como aquele alimento era produzido e consumido na época.</p>
+            </div>
+            <div class="experience-item reveal">
+                <span class="experience-icon">👨‍🍳</span>
+                <h3 class="experience-title">Oficinas Práticas</h3>
+                <p>Aprenda a preparar pão ázimo, queijo caseiro e outros alimentos usando técnicas autênticas da antiguidade, com explicações arqueológicas.</p>
+            </div>
+            <div class="experience-item reveal">
+                <span class="experience-icon">🍷</span>
+                <h3 class="experience-title">Ceias Temáticas</h3>
+                <p>Participe de experiências imersivas com decoração, música e menu inspirados nas refeições bíblicas, conduzidas pelo próprio Beto.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 4rem;" class="reveal">
+            <p style="font-size: 1.2rem; color: var(--stone); margin-bottom: 2rem; font-style: italic;">
+                "Venha com fome de conhecimento e saia com o paladar satisfeito."
+                <br>— Beto Anacleto
+            </p>
+            <a href="#" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                Começar Jornada Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div style="margin-bottom: 2rem;">
+            <h4 style="font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.5rem; margin-bottom: 0.5rem;">Beto Anacleto</h4>
+            <p style="color: var(--stone); font-size: 1rem;">Autor & Curador de Sabores Históricos</p>
+        </div>
+        
+        <blockquote class="footer-quote">
+            "A Bíblia é um livro para ser lido à mesa, com as mãos sujas de azeite 
+            e o coração aberto para a história."
+        </blockquote>
+        
+        <div class="social-links">
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="YouTube">🎥</a>
+            <a href="#" title="Email">✉️</a>
+        </div>
+        
+        <p style="margin-top: 2rem; color: var(--stone); font-size: 0.9rem;">
+            © 2024 Sabores das Escrituras. Uma obra de Beto Anacleto. <br>
+            <em>Sem afiliação religiosa — apenas amor pela história e gastronomia.</em>
+        </p>
+    </footer>
+
+    <script>
+        // Criar partículas de luz
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efeito parallax suave no hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
